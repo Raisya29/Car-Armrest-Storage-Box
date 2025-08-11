@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Armrest Storage Box - Luxurygoods</title>
+    <meta name="description" content="Car Armrest Storage Box solusi praktis untuk menyimpan barang kecil di mobil Anda. Desain elegan & fungsional. Stok terbatas 27 pcs!">
+    <meta name="keywords" content="car armrest storage box, organizer mobil, storage mobil, interior mobil">
+    <link rel="canonical" href="https://luxurygoods.com/car-armrest-storage-box">
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --black: #000000;
+            --gray-dark: #4a4a4a;
+            --gray-light: #9a9a9a;
+            --white: #ffffff;
+            --silver: #c0c0c0;
+            --gold: #ffd700;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .font-cormorant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-light);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-dark);
+        }
+        
+        /* Hero Gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(74,74,74,0.6) 100%);
+        }
+        
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Button Hover Effects */
+        .btn-hover {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(192, 192, 192, 0.3);
+        }
+        
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-hover:hover::before {
+            left: 100%;
+        }
+        
+        /* Image Hover Effects */
+        .img-hover {
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .img-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 8px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Social Proof Popup */
+        .social-proof {
+            position: fixed;
+            top: 20px;
+            right: -400px;
+            background: white;
+            border-left: 4px solid var(--silver);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            max-width: 350px;
+            z-index: 999;
+            transition: right 0.5s ease;
+        }
+        
+        .social-proof.show {
+            right: 20px;
+        }
+        
+        /* Countdown Timer */
+        .countdown {
+            font-family: 'Open Sans', monospace;
+            font-weight: 600;
+            color: #ef4444;
+        }
+        
+        /* Testimonial Carousel */
+        .testimonial-carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial-card {
+            flex: 0 0 100%;
+            padding: 0 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .testimonial-card {
+                flex: 0 0 50%;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .testimonial-card {
+                flex: 0 0 33.333%;
+            }
+        }
+        
+        /* Form Styling */
+        .order-form-container {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Custom OrderOnline Styles */
+        .orderonline-embed-form {
+            background: transparent !important;
+        }
+        
+        .orderonline-embed-form input,
+        .orderonline-embed-form select,
+        .orderonline-embed-form textarea {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid var(--silver) !important;
+            border-radius: 8px !important;
+            font-family: 'Open Sans', sans-serif !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .orderonline-embed-form input:focus,
+        .orderonline-embed-form select:focus,
+        .orderonline-embed-form textarea:focus {
+            border-color: var(--gray-dark) !important;
+            box-shadow: 0 0 0 3px rgba(192, 192, 192, 0.2) !important;
+        }
+        
+        .orderonline-embed-form button {
+            background: linear-gradient(135deg, var(--black) 0%, var(--gray-dark) 100%) !important;
+            color: white !important;
+            font-family: 'Open Sans', sans-serif !important;
+            font-weight: 600 !important;
+            border-radius: 8px !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .orderonline-embed-form button:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2) !important;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="font-cormorant text-2xl font-bold text-black">Luxurygoods</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#product" class="text-gray-700 hover:text-black transition">Produk</a>
+                    <a href="#benefits" class="text-gray-700 hover:text-black transition">Manfaat</a>
+                    <a href="#testimonials" class="text-gray-700 hover:text-black transition">Testimoni</a>
+                    <a href="#order" class="text-gray-700 hover:text-black transition">Pesan</a>
+                </div>
+                <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#product" class="block px-3 py-2 text-gray-700 hover:text-black transition">Produk</a>
+                <a href="#benefits" class="block px-3 py-2 text-gray-700 hover:text-black transition">Manfaat</a>
+                <a href="#testimonials" class="block px-3 py-2 text-gray-700 hover:text-black transition">Testimoni</a>
+                <a href="#order" class="block px-3 py-2 text-gray-700 hover:text-black transition">Pesan</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://cdn.fastcdnshop.com/image/2022/08/ac74fc34d500c4aa95f7e0b8d6fb0c6cf7aebd67bf1d3fcc482c4a1401a50264-600.jpeg" 
+                 alt="Car Armrest Storage Box" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <h1 class="font-cormorant text-4xl md:text-6xl lg:text-7xl font-bold mb-6" data-aos="fade-up">
+                Car Armrest Storage Box
+            </h1>
+            <p class="text-lg md:text-xl lg:text-2xl mb-8 text-gray-200" data-aos="fade-up" data-aos-delay="200">
+                Solusi penyimpanan elegan untuk interior mobil Anda. Desain premium yang membuat perjalanan lebih tertata.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400">
+                <button onclick="scrollToSection('order')" 
+                        class="bg-white text-black px-8 py-4 rounded-lg font-semibold btn-hover">
+                    <i class="fas fa-shopping-cart mr-2"></i>
+                    Pesan Sekarang
+                </button>
+                <button onclick="scrollToSection('product')"
+                        class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold btn-hover">
+                    <i class="fas fa-eye mr-2"></i>
+                    Lihat Detail
+                </button>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div class="flex justify-center gap-8 mt-12" data-aos="fade-up" data-aos-delay="600">
+                <div class="text-center">
+                    <i class="fas fa-shield-alt text-3xl mb-2"></i>
+                    <p class="text-sm">Garansi</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-shipping-fast text-3xl mb-2"></i>
+                    <p class="text-sm">Pengiriman Aman</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-certificate text-3xl mb-2"></i>
+                    <p class="text-sm">Original 100%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="product" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Product Gallery -->
+                <div data-aos="fade-right">
+                    <div class="relative mb-4">
+                        <img id="main-image" 
+                             src="https://cdn.fastcdnshop.com/image/2022/08/ac74fc34d500c4aa95f7e0b8d6fb0c6cf7aebd67bf1d3fcc482c4a1401a50264-600.jpeg" 
+                             alt="Car Armrest Storage Box" 
+                             class="w-full h-96 object-cover rounded-lg img-hover"
+                             onclick="openLightbox(this.src)">
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7ra0r-mbrvh1z506ulbc.webp" 
+                             class="w-full h-24 object-cover rounded img-hover cursor-pointer thumbnail" 
+                             onclick="changeImage(this.src)">
+                        <img src="https://down-id.img.susercontent.com/file/sg-11134201-7ra2q-mbm1xdnc6jj95e.webp" 
+                             class="w-full h-24 object-cover rounded img-hover cursor-pointer thumbnail" 
+                             onclick="changeImage(this.src)">
+                        <img src="https://down-id.img.susercontent.com/file/sg-11134201-7ra1k-mbm1xdrs03jp09.webp" 
+                             class="w-full h-24 object-cover rounded img-hover cursor-pointer thumbnail" 
+                             onclick="changeImage(this.src)">
+                    </div>
+                </div>
+                
+                <!-- Product Info -->
+                <div data-aos="fade-left">
+                    <h2 class="font-cormorant text-4xl font-bold mb-4">Car Armrest Storage Box</h2>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="ml-2 text-gray-600">(127 Reviews)</span>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <span class="text-3xl font-bold text-red-600">Rp 199.000</span>
+                        <span class="text-xl text-gray-500 line-through ml-2">Rp 275.000</span>
+                        <span class="ml-3 bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm font-semibold">-27%</span>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Car Armrest Storage Box — solusi praktis untuk menyimpan barang kecil di mobil Anda! 
+                        Desain rapi dan elegan, pas di sandaran tangan, membuat interior lebih tertata sekaligus 
+                        menambah kenyamanan saat berkendara.
+                    </p>
+                    
+                    <div class="mb-6">
+                        <p class="text-sm text-red-600 font-semibold mb-2">
+                            <i class="fas fa-fire mr-1"></i>
+                            Stok hanya tersisa 27 pcs
+                        </p>
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-clock mr-1"></i>
+                            Penawaran berakhir dalam: <span id="countdown" class="countdown">23:59:59</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="scrollToSection('order')" 
+                            class="w-full bg-black text-white py-4 rounded-lg font-semibold btn-hover">
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        Beli Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-cormorant text-4xl font-bold mb-4">Manfaat & Fitur</h2>
+                <p class="text-gray-600 text-lg">Keunggulan yang membuat produk ini wajib dimiliki</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-lg glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-box text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">Penyimpanan Optimal</h3>
+                    <p class="text-gray-600">Kapasitas besar untuk menyimpan barang kecil dengan rapi</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">Desain Premium</h3>
+                    <p class="text-gray-600">Material berkualitas tinggi dengan finishing elegan</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-black text-white rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tools text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">Mudah Dipasang</h3>
+                    <p class="text-gray-600">Instalasi sederhana tanpa alat khusus</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-cormorant text-4xl font-bold mb-4">Apa Kata Pelanggan?</h2>
+                <p class="text-gray-600 text-lg">Testimoni asli dari pembeli setia kami</p>
+            </div>
+            
+            <div class="relative">
+                <div class="testimonial-carousel" id="testimonial-carousel">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="bg-white rounded-lg p-6 shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <img src="https://i.pinimg.com/736x/2c/7b/2b/2c7b2be6c4bc72485b9cff0f8d81f251.jpg" 
+                                     alt="Diana" 
+                                     class="w-10 h-10 rounded-full mr-3">
+                                <div>
+                                    <p class="font-semibold">dianakawulaningsari</p>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-3">
+                                Pengiriman <strong>cepat</strong>, amanah, barang datang aman, tidak pecah, 
+                                pengemasan pake wrab tebal jd barang tidak pecah, <strong>Alhamdulillah</strong>
+                            </p>
+                            <img src="https://down-id.img.susercontent.com/file/id-11134103-7qul8-lfdztvomucte4a.webp" 
+                                 alt="Review 1" 
+                                 class="w-20 h-20 object-cover rounded cursor-pointer img-hover"
+                                 onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="bg-white rounded-lg p-6 shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <img src="https://i.pinimg.com/736x/1d/8f/ce/1d8fced1d8f1610c93ca7c2aa2de23aa.jpg" 
+                                     alt="Adhi" 
+                                     class="w-10 h-10 rounded-full mr-3">
+                                <div>
+                                    <p class="font-semibold">adhi1967</p>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-3">
+                                Untuk <strong>tampilan dan model</strong> sudah sesuai dengan harga yang ditawarkan 
+                                untuk <strong>kualitas bagus</strong>
+                            </p>
+                            <img src="https://down-id.img.susercontent.com/file/id-11134103-22090-we9nx2zdoghvf8.webp" 
+                                 alt="Review 2" 
+                                 class="w-20 h-20 object-cover rounded cursor-pointer img-hover"
+                                 onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="bg-white rounded-lg p-6 shadow-lg">
+                            <div class="flex items-center mb-4">
+                                <img src="https://i.pinimg.com/736x/d6/75/3f/d6753fd4e448e98d4a89376e2f7489e4.jpg" 
+                                     alt="Ipit" 
+                                     class="w-10 h-10 rounded-full mr-3">
+                                <div>
+                                    <p class="font-semibold">ipityani</p>
+                                    <div class="flex text-yellow-400 text-sm">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-3">
+                                Barang <strong>sesuai</strong>, <strong>kwalitas bagus</strong>, 
+                                <strong>pengiriman cepat</strong>. Terimakasih
+                            </p>
+                            <img src="https://down-id.img.susercontent.com/file/id-11134103-22090-ehe69cpfq4gv99.webp" 
+                                 alt="Review 3" 
+                                 class="w-20 h-20 object-cover rounded cursor-pointer img-hover"
+                                 onclick="openLightbox(this.src)">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Navigation -->
+                <button onclick="prevTestimonial()" 
+                        class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 bg-white rounded-full p-2 shadow-lg">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="nextTestimonial()" 
+                        class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 bg-white rounded-full p-2 shadow-lg">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- Dots -->
+                <div class="flex justify-center mt-8 space-x-2">
+                    <span class="w-2 h-2 bg-black rounded-full cursor-pointer active-dot" onclick="goToSlide(0)"></span>
+                    <span class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer" onclick="goToSlide(1)"></span>
+                    <span class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer" onclick="goToSlide(2)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order" class="py-20 bg-gradient-to-br from-gray-100 to-gray-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="font-cormorant text-4xl font-bold mb-4">Pesan Sekarang</h2>
+                <p class="text-gray-600 text-lg">Isi form di bawah ini untuk memesan produk</p>
+            </div>
+            
+            <div class="order-form-container" data-aos="fade-up" data-aos-delay="200">
+                <!-- OrderOnline Embed Code -->
+                <div class="ooef">
+                    <form class="orderonline-embed-form" 
+                          data-username="vera" 
+                          data-product-slug="car-armrest-storage-box" 
+                          data-product-id="6899d8561755d45ba4029128" 
+                          id="oo-embed-form-car-armrest-storage-box-5041" 
+                          data-origin="orderonline">
+                        <div class="ooef-loader">
+                            <style>
+                                .ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}
+                                @keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}
+                                @-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}
+                                .ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}
+                                .ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}
+                                .ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}
+                                @-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}
+                                @keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}
+                            </style>
+                            <div aria-live="polite" role="status">
+                                <div>Loading...</div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <script>
+                    if (typeof xLogError != 'function') {
+                        var xLogError = function (error) {
+                            var req = new XMLHttpRequest();
+                            var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
+                            var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                            req.open('POST', 'https://api.orderonline.id/log', true);
+                            req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                            req.send(params);
+                        };
+                    }
+                    try {
+                        if (typeof xEmbedScript != 'function') {
+                            var xEmbedScript = function () {
+                                !function(w, d, e, v, id, t, s) {
+                                    if (d.getElementById(id)) return;
+                                    t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                    s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+                                }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
+                            };
+                        }
+                        if (typeof xEmbedInit != 'function') {
+                            var xEmbedInit = function (w, n) {
+                                if (w.ooe) return;
+                                n = w.ooe = function() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+                                if (!w._ooe) w._ooe = n; n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
+                            };
+                        }
+                        xEmbedInit(window);
+                        ooe('setup', 'redirect', 'https://vera.orderonline.id');
+                        ooe('init', '5f1a7807a9bf807d6c63d963', '6899d8561755d45ba4029128', '6899d8561755d45ba4029129', 'oo-embed-form-car-armrest-storage-box-5041', {"mode":"page","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":true,"triggerGtm":true});
+                        if (!window.jQuery) {
+                            !function(w, d, e, v, id, t, s) {
+                                if (d.getElementById(id)) return;
+                                t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                t.addEventListener('load', xEmbedScript);
+                                s = d.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+                            }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+                        } else {
+                            xEmbedScript();
+                        }
+                    } catch (e) {
+                        xLogError(e); throw e;
+                    }
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Popup -->
+    <div id="social-proof" class="social-proof">
+        <div class="flex items-center">
+            <img src="https://cdn.fastcdnshop.com/image/2022/08/ac74fc34d500c4aa95f7e0b8d6fb0c6cf7aebd67bf1d3fcc482c4a1401a50264-600.jpeg" 
+                 alt="Customer" 
+                 class="w-10 h-10 rounded-full mr-3 object-cover">
+            <div>
+                <p class="text-sm font-medium" id="social-proof-text"></p>
+                <p class="text-xs text-gray-500" id="social-proof-time"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+        <img id="lightbox-img" src="" alt="Preview">
+    </div>
+
+
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Image gallery
+        function changeImage(src) {
+            document.getElementById('main-image').src = src;
+            // Remove active state from all thumbnails
+            document.querySelectorAll('.thumbnail').forEach(img => {
+                img.classList.remove('ring-2', 'ring-black');
+            });
+            // Add active state to clicked thumbnail
+            event.target.classList.add('ring-2', 'ring-black');
+        }
+
+        // Lightbox
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = src;
+            lightbox.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            if (event.target.classList.contains('lightbox') || 
+                event.target.classList.contains('lightbox-close')) {
+                document.getElementById('lightbox').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Countdown timer
+        function updateCountdown() {
+            const countdown = document.getElementById('countdown');
+            let time = countdown.textContent.split(':');
+            let hours = parseInt(time[0]);
+            let minutes = parseInt(time[1]);
+            let seconds = parseInt(time[2]);
+            
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                if (minutes < 0) {
+                    minutes = 59;
+                    hours--;
+                    if (hours < 0) {
+                        hours = 23;
+                        minutes = 59;
+                        seconds = 59;
+                    }
+                }
+            }
+            
+            countdown.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        setInterval(updateCountdown, 1000);
+
+        // Testimonial carousel
+        let currentSlide = 0;
+        const carousel = document.getElementById('testimonial-carousel');
+        const slides = document.querySelectorAll('.testimonial-card');
+        const totalSlides = Math.ceil(slides.length / getSlidesPerView());
+
+        function getSlidesPerView() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 768) return 2;
+            return 1;
+        }
+
+        function updateCarousel() {
+            const offset = -currentSlide * 100;
+            carousel.style.transform = `translateX(${offset}%)`;
+            
+            // Update dots
+            document.querySelectorAll('.active-dot').forEach(dot => {
+                dot.classList.remove('bg-black', 'active-dot');
+                dot.classList.add('bg-gray-300');
+            });
+            document.querySelectorAll('.bg-gray-300')[currentSlide].classList.add('bg-black', 'active-dot');
+            document.querySelectorAll('.bg-gray-300')[currentSlide].classList.remove('bg-gray-300');
+        }
+
+        function nextTestimonial() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevTestimonial() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(slide) {
+            currentSlide = slide;
+            updateCarousel();
+        }
+
+        // Auto scroll testimonials
+        setInterval(nextTestimonial, 5000);
+
+        // Social proof popup
+        const names = ['Vina', 'Dina', 'Kartika', 'Lestari', 'Putri', 'Maya Sari', 'Rani', 'Permata', 'Lestari F'];
+        const cities = ['Jakarta', 'Surabaya', 'Bandung', 'Medan', 'Bekasi', 'Tangerang', 'Depok', 'Semarang'];
+        
+        function showSocialProof() {
+            const popup = document.getElementById('social-proof');
+            const name = names[Math.floor(Math.random() * names.length)];
+            const city = cities[Math.floor(Math.random() * cities.length)];
+            const minutes = Math.floor(Math.random() * 15) + 1;
+            
+            document.getElementById('social-proof-text').textContent = `${name} dari ${city} baru saja memesan Car Armrest Storage Box`;
+            document.getElementById('social-proof-time').textContent = `${minutes} menit yang lalu`;
+            
+            popup.classList.add('show');
+            
+            setTimeout(() => {
+                popup.classList.remove('show');
+            }, 5000);
+        }
+
+        // Show social proof every 8 seconds
+        setInterval(showSocialProof, 8000);
+        
+        // Initial social proof
+        setTimeout(showSocialProof, 2000);
+
+        // Add scroll event listener for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburger = document.querySelector('.fa-bars');
+            if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Handle window resize for carousel
+        window.addEventListener('resize', () => {
+            currentSlide = 0;
+            updateCarousel();
+        });
+    </script>
+</body>
+</html>
